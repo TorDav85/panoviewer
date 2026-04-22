@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local Panorama Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="viewer-shell">
+      <canvas id="panorama" aria-label="360 panorama viewer"></canvas>
+
+      <section class="topbar" aria-label="Panorama controls">
+        <div class="title-block">
+          <h1>Panorama Viewer</h1>
+          <p id="assetName">Importez une image 2:1</p>
+        </div>
+
+        <div class="control-row">
+          <label class="icon-button file-button" title="Importer une image 2:1">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,image/svg+xml,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.svg,.tif,.tiff">
+            <span aria-hidden="true">+</span>
+            <span class="visually-hidden">Importer une image</span>
+          </label>
+          <button id="resetButton" class="icon-button" type="button" title="Réinitialiser la vue" aria-label="Réinitialiser la vue">
+            &#8635;
+          </button>
+          <button id="fullscreenButton" class="icon-button" type="button" title="Plein écran" aria-label="Plein écran">
+            &#9974;
+          </button>
+        </div>
+      </section>
+
+      <section class="bottombar" aria-label="View settings">
+        <label class="slider-control">
+          <span id="zoomLabel">Zoom 1.0x</span>
+          <input id="zoomInput" type="range" min="0" max="100" value="35">
+        </label>
+        <div class="action-row">
+          <button id="toggleCreatorButton" class="secondary-button" type="button">Video</button>
+          <a class="download-link" href="assets/gpt-image-2-panorama.png" download>Image</a>
+        </div>
+      </section>
+
+      <section id="creatorPanel" class="creator-panel" aria-label="Création vidéo">
+        <label class="prompt-field">
+          <span>Prompt image</span>
+          <textarea id="imagePrompt" rows="5">POV viral en panorama 360: Elon Musk, Emmanuel Macron et Waldemar Kita au Parc des Princes, ambiance PSG, moment inattendu, tension cinematographique, plan immersif equirectangulaire 2:1. Storytelling TikTok: accroche forte en 2 secondes, reveal progressif, arret sur image sur les details, twist final et appel a commenter.</textarea>
+        </label>
+        <div class="creator-actions">
+          <button id="viralPromptButton" class="secondary-button compact" type="button">Prompt viral</button>
+          <button id="createAdButton" class="primary-button compact" type="button">Pub TikTok</button>
+          <button id="createStoryButton" class="primary-button compact" type="button">Storytelling</button>
+        </div>
+        <progress id="videoProgress" class="video-progress" max="100" value="0" hidden></progress>
+        <a id="videoDownload" class="download-link video-download" href="#" download hidden>Télécharger vidéo</a>
+      </section>
+
+      <section id="uploadPanel" class="upload-panel" aria-label="Importer une image panorama">
+        <h2>Panorama Viewer</h2>
+        <p>PNG, JPEG, WebP, GIF, AVIF, BMP ou SVG en ratio 2:1</p>
+        <button id="openImageButton" class="primary-button" type="button">Importer une image</button>
+        <p id="statusMessage" class="status-message" role="status"></p>
+      </section>
+
+      <div id="dropHint" class="drop-hint">Déposez une image 2:1</div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

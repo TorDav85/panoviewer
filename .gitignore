@@ -1,0 +1,8 @@
+*.log
+*.webm
+viewer-smoke.png
+edge-smoke.log
+server.log
+server.err.log
+ChatGPT Image *.png
+d84e8c0c-*.png
